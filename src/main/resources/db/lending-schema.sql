@@ -20,3 +20,15 @@ create table if not exists issue (
 -- Partial index: returned issues stay as history and do not block a new issue.
 create unique index if not exists one_active_issue_per_item
     on issue (item_code) where returned_at is null;
+
+-- issues module: one row per client intent (idempotency key), written in the same
+-- transaction as the issue, so the effect and its replayable result commit together
+create table if not exists idempotency_record (
+    idem_key            varchar(100) primary key,
+    request_fingerprint char(64)     not null,
+    outcome             varchar(10),
+    issue_id            bigint references issue (id),
+    item_code           varchar(20),
+    refusal_reason      varchar(30),
+    created_at          timestamptz  not null default now()
+);
