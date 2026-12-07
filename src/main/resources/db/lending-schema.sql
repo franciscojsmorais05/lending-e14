@@ -15,3 +15,8 @@ create table if not exists issue (
     issued_at   timestamptz  not null default now(),
     returned_at timestamptz
 );
+
+-- INVARIANT: at most one active (not returned) issue per item.
+-- Partial index: returned issues stay as history and do not block a new issue.
+create unique index if not exists one_active_issue_per_item
+    on issue (item_code) where returned_at is null;

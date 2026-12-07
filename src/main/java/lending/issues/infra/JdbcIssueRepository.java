@@ -14,9 +14,18 @@ public final class JdbcIssueRepository implements IssueRepository {
     private static final String HAS_ACTIVE_ISSUE =
             "select exists (select 1 from issue where item_code = ? and returned_at is null)";
 
-    // NAIVE VERSION (session 8, before the fix): plain insert, nothing stops a second active issue.
-    private static final String INSERT_ISSUE =
-            "insert into issue (item_code, staff_id) values (?, ?) returning id";
+    /*
+     * INVARIANT PROTECTION. The partial unique index one_active_issue_per_item (db/lending-schema.sql)
+     * allows at most one row with returned_at IS NULL per item. If another transaction has already
+     * inserted an active issue of the same item, PostgreSQL makes this insert wait for that
+     * transaction; after it commits, the insert does nothing and returns no row. So the second
+     * attempt gets an empty result (translated into Refused(ALREADY_ISSUED)), not an exception,
+     * and its transaction is left clean: no partly recorded issue.
+     */
+    private static final String INSERT_ISSUE = """
+            insert into issue (item_code, staff_id) values (?, ?)
+            on conflict (item_code) where returned_at is null do nothing
+            returning id""";
 
     private final JdbcTransactions jdbcTransactions;
 
