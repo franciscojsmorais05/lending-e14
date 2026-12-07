@@ -2,6 +2,7 @@ package lending.issues.application;
 
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
+import java.util.Optional;
 
 import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
@@ -31,10 +32,18 @@ public final class IdempotentIssue {
      */
     public IdempotentOutcome issue(IdempotencyKey idempotencyKey, int attemptNumber, IssueCommand issueCommand) {
         try {
-            // FIRST STEP (before the fix): the key is accepted and logged, but nothing is stored,
-            // so a retry runs the use case again.
-            IdempotentOutcome idempotentOutcome = transactions.inTransaction(
-                    () -> new IdempotentOutcome.Fresh(issueItemUseCase.issue(issueCommand)));
+            IdempotentOutcome idempotentOutcome = transactions.inTransaction(() -> {
+                String requestFingerprint = issueCommand.fingerprint();
+                Optional<StoredRequest> earlierRequest = idempotencyStore.claim(idempotencyKey, requestFingerprint);
+                if (earlierRequest.isPresent()) {
+                    return earlierRequest.get().fingerprint().equals(requestFingerprint)
+                            ? new IdempotentOutcome.Replayed(earlierRequest.get().result())
+                            : new IdempotentOutcome.KeyReusedWithDifferentData();
+                }
+                IssueResult issueResult = issueItemUseCase.issue(issueCommand); // joins this transaction
+                idempotencyStore.complete(idempotencyKey, issueResult);
+                return new IdempotentOutcome.Fresh(issueResult);
+            });
             // No personal data: the operation id is the key; the staff id is not logged.
             ISSUE_LOG.log(Level.INFO, "issue operation={0} attempt={1} item={2} outcome={3}",
                     idempotencyKey.value(), attemptNumber, issueCommand.itemCode(), describeForLog(idempotentOutcome));
