@@ -1,0 +1,84 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.architecture.ModuleBoundaryTest
+22:53:56.674 [main] INFO com.tngtech.archunit.core.PluginLoader -- Detected Java version 21.0.13.1
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.860 s <<< FAILURE! -- in lending.architecture.ModuleBoundaryTest
+[ERROR] ModuleBoundaryTest.issuesDoNotUseCatalogInternals -- Time elapsed: 0.848 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package 'lending.issues..' should depend on classes that reside in a package 'lending.catalog.internal..', because catalog storage classes are internal to the catalog module' was violated (1 times):
+Constructor <lending.issues.application.IssueItemUseCase.<init>(lending.shared.jdbc.JdbcTransactions, lending.issues.application.IssueRepository)> calls constructor <lending.catalog.internal.JdbcCatalogQueries.<init>(lending.shared.jdbc.JdbcTransactions)> in (IssueItemUseCase.java:33)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:167)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:150)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] ModuleBoundaryTest.issueRuleAndUseCaseHaveNoFrameworkOrSql -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: 
+Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in any package ['lending.issues.domain..', 'lending.issues.application..'] should depend on classes that reside in any package ['org.springframework..', 'java.sql..', 'javax.sql..', 'lending.shared.jdbc..']' was violated (1 times):
+Constructor <lending.issues.application.IssueItemUseCase.<init>(lending.shared.jdbc.JdbcTransactions, lending.issues.application.IssueRepository)> has parameter of type <lending.shared.jdbc.JdbcTransactions> in (IssueItemUseCase.java:0)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.assertNoViolation(ArchRule.java:94)
+	at com.tngtech.archunit.lang.ArchRule$Assertions.check(ArchRule.java:86)
+	at com.tngtech.archunit.lang.ArchRule$Factory$SimpleArchRule.check(ArchRule.java:165)
+	at com.tngtech.archunit.lang.syntax.ObjectsShouldInternal.check(ObjectsShouldInternal.java:81)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:167)
+	at com.tngtech.archunit.junit.internal.ArchUnitTestDescriptor$ArchUnitRuleDescriptor.execute(ArchUnitTestDescriptor.java:150)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in any package ['lending.issues.domain..', 'lending.issues.application..'] should depend on classes that reside in any package ['org.springframework..', 'java.sql..', 'javax.sql..', 'lending.shared.jdbc..']' was violated (1 times):
+Constructor <lending.issues.application.IssueItemUseCase.<init>(lending.shared.jdbc.JdbcTransactions, lending.issues.application.IssueRepository)> has parameter of type <lending.shared.jdbc.JdbcTransactions> in (IssueItemUseCase.java:0)
+[ERROR]   Architecture Violation [Priority: MEDIUM] - Rule 'no classes that reside in a package 'lending.issues..' should depend on classes that reside in a package 'lending.catalog.internal..', because catalog storage classes are internal to the catalog module' was violated (1 times):
+Constructor <lending.issues.application.IssueItemUseCase.<init>(lending.shared.jdbc.JdbcTransactions, lending.issues.application.IssueRepository)> calls constructor <lending.catalog.internal.JdbcCatalogQueries.<init>(lending.shared.jdbc.JdbcTransactions)> in (IssueItemUseCase.java:33)
+[INFO] 
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.943 s
+[INFO] Finished at: 2026-12-07T22:53:57Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lending-e14: There are test failures.
+[ERROR] 
+[ERROR] Please refer to %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,113 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 7 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.config.WiringTest
+22:54:01.730 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lending.config.WiringTest]: WiringTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:54:01.774 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+22:54:01.779 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+22:54:01.819 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.3
+22:54:01.957 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+22:54:02.128 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+22:54:02.130 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+22:54:02.146 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 6778 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+22:54:02.217 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Creating container for image: testcontainers/ryuk:0.9.0
+22:54:02.300 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.9.0, configFile: %USERPROFILE%\.docker\config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Unrecognized token 'credentials': was expecting ('true', 'false' or 'null')
+ at [Source: credentials not found in native keychain; line: 1, column: 12]
+22:54:02.398 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 is starting: 964dc1d262f67bab81edcdbd564b5d9806020dc8d372d0e2074ae37acab550c2
+22:54:02.628 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 started in PT0.4111616S
+22:54:02.633 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+22:54:02.633 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+22:54:02.634 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+22:54:02.714 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lending.LendingApplication for test class lending.config.WiringTest
+22:54:02.774 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+22:54:02.829 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: c7095c2933dc298b909cc30310f09f1e3664755c2d60be0dca1d4812c3a469f8
+22:54:03.811 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.0367144S
+22:54:03.811 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:56880/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-07T22:54:04.009Z  INFO 7708 --- [lending-e14] [           main] lending.config.WiringTest                : Starting WiringTest using Java 21.0.13.1 with PID 7708 (started by <user> in %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission)
+2026-12-07T22:54:04.009Z  INFO 7708 --- [lending-e14] [           main] lending.config.WiringTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T22:54:04.569Z  INFO 7708 --- [lending-e14] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T22:54:04.711Z  INFO 7708 --- [lending-e14] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@70c491b8
+2026-12-07T22:54:04.713Z  INFO 7708 --- [lending-e14] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T22:54:04.794Z  INFO 7708 --- [lending-e14] [           main] lending.config.WiringTest                : Started WiringTest in 0.959 seconds (process running for 3.746)
+mvn.cmd : WARNING: A Java agent has been loaded dynamically 
+(%USERPROFILE%\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+At %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\scripts\run-red-green-evidence.ps1:86 
+char:9
++         & $mavenCmd -B test 2>&1 | Out-File -FilePath $runLogFile -En ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A Java...nt-1.14.19.jar):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.024 s -- in lending.config.WiringTest
+[INFO] Running lending.issues.application.IssueItemUseCaseTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in lending.issues.application.IssueItemUseCaseTest
+[INFO] Running lending.issues.domain.IssueRuleTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in lending.issues.domain.IssueRuleTest
+[INFO] Running lending.issues.infra.IssueAfterReturnTest
+2026-12-07T22:54:05.718Z  INFO 7708 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-07T22:54:05.783Z  INFO 7708 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 079dd03c53003df8a78d2da17ae4901a9f309b407d8eca731492534b3c6b5ce2
+2026-12-07T22:54:06.717Z  INFO 7708 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT0.9995599S
+2026-12-07T22:54:06.717Z  INFO 7708 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:56893/test?loggerLevel=OFF)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.190 s -- in lending.issues.infra.IssueAfterReturnTest
+[INFO] Running lending.issues.infra.IssueE14RaceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.409 s -- in lending.issues.infra.IssueE14RaceTest
+[INFO] Running lending.architecture.ModuleBoundaryTest
+2026-12-07T22:54:07.326Z  INFO 7708 --- [lending-e14] [           main] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.13.1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.746 s -- in lending.architecture.ModuleBoundaryTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.027 s
+[INFO] Finished at: 2026-12-07T22:54:08Z
+[INFO] ------------------------------------------------------------------------

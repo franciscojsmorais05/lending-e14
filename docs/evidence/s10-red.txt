@@ -1,0 +1,163 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.issues.infra.LostResponseRetryTest
+22:54:12.910 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+22:54:12.914 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+22:54:12.948 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.3
+22:54:13.083 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+22:54:13.264 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+22:54:13.264 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+22:54:13.283 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 6778 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+22:54:13.358 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Creating container for image: testcontainers/ryuk:0.9.0
+22:54:13.440 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.9.0, configFile: %USERPROFILE%\.docker\config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Unrecognized token 'credentials': was expecting ('true', 'false' or 'null')
+ at [Source: credentials not found in native keychain; line: 1, column: 12]
+22:54:13.529 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 is starting: b66ca74ba0f1d9293524ab2c9ca16e91349dd3fd83549b7fe3dda154c542fc33
+22:54:13.771 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 started in PT0.4129612S
+22:54:13.776 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+22:54:13.776 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+22:54:13.777 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+22:54:13.777 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+22:54:13.823 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 449492b2bedc7a851fcc13049baf576752ea5698d330fe35bd677dd8b1e0fcdd
+22:54:14.783 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.0056657S
+22:54:14.783 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:56962/test?loggerLevel=OFF)
+mvn.cmd : dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+At %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\scripts\run-red-green-evidence.ps1:84 
+char:9
++         & $mavenCmd -B "-Dtest=$($evidenceRun.Test)" test 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (dez. 07, 2026 1...tentIssue issue:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: issue operation=intent-1 attempt=1 item=E-14 outcome=fresh:issued#1
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-2 attempt=1 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-parallel attempt=2 item=E-14 outcome=fresh:issued#1
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-parallel attempt=3 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-7f3a attempt=1 item=E-14 outcome=fresh:issued#1
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-7f3a attempt=2 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-a attempt=1 item=E-14 outcome=fresh:issued#1
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-a attempt=2 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-a attempt=3 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-b attempt=1 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-7f3a attempt=1 item=E-14 outcome=fresh:issued#1
+dez. 07, 2026 10:54:15 DA TARDE lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-7f3a attempt=2 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 2.609 s <<< FAILURE! -- in lending.issues.infra.LostResponseRetryTest
+[ERROR] lending.issues.infra.LostResponseRetryTest.twoParallelRetriesUnderOneKeyCreateOneIssue -- Time elapsed: 0.094 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: [Fresh[result=Issued[issueId=1, itemCode=E-14]], Fresh[result=Refused[reason=ALREADY_ISSUED]]] ==> expected: <1> but was: <2>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at lending.issues.infra.LostResponseRetryTest.twoParallelRetriesUnderOneKeyCreateOneIssue(LostResponseRetryTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] lending.issues.infra.LostResponseRetryTest.sameKeyWithChangedDataIsRejectedAndChangesNothing -- Time elapsed: 0.095 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected type, expected: <lending.issues.application.IdempotentOutcome.KeyReusedWithDifferentData> but was: <lending.issues.application.IdempotentOutcome.Fresh>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at lending.issues.infra.LostResponseRetryTest.sameKeyWithChangedDataIsRejectedAndChangesNothing(LostResponseRetryTest.java:89)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] lending.issues.infra.LostResponseRetryTest.httpAnswersForTheFourCases -- Time elapsed: 0.127 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <201 CREATED> but was: <409 CONFLICT>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at lending.issues.infra.LostResponseRetryTest.httpAnswersForTheFourCases(LostResponseRetryTest.java:142)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] lending.issues.infra.LostResponseRetryTest.retryAfterLostResponseReplaysTheFirstResultAndCreatesNoSecondIssue -- Time elapsed: 0.112 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected type, expected: <lending.issues.application.IdempotentOutcome.Replayed> but was: <lending.issues.application.IdempotentOutcome.Fresh>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at lending.issues.infra.LostResponseRetryTest.retryAfterLostResponseReplaysTheFirstResultAndCreatesNoSecondIssue(LostResponseRetryTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   LostResponseRetryTest.httpAnswersForTheFourCases:142 expected: <201 CREATED> but was: <409 CONFLICT>
+[ERROR]   LostResponseRetryTest.retryAfterLostResponseReplaysTheFirstResultAndCreatesNoSecondIssue:76 Unexpected type, expected: <lending.issues.application.IdempotentOutcome.Replayed> but was: <lending.issues.application.IdempotentOutcome.Fresh>
+[ERROR]   LostResponseRetryTest.sameKeyWithChangedDataIsRejectedAndChangesNothing:89 Unexpected type, expected: <lending.issues.application.IdempotentOutcome.KeyReusedWithDifferentData> but was: <lending.issues.application.IdempotentOutcome.Fresh>
+[ERROR]   LostResponseRetryTest.twoParallelRetriesUnderOneKeyCreateOneIssue:121 [Fresh[result=Issued[issueId=1, itemCode=E-14]], Fresh[result=Refused[reason=ALREADY_ISSUED]]] ==> expected: <1> but was: <2>
+[INFO] 
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.454 s
+[INFO] Finished at: 2026-12-07T22:54:16Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lending-e14: There are test failures.
+[ERROR] 
+[ERROR] Please refer to %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

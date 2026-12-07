@@ -14,6 +14,10 @@ physical item **E-14**. Java 17, plain JDBC, PostgreSQL, Spring Boot used only f
 
 ## Run
 
+> Docker Engine 29 or newer: create `%USERPROFILE%\.docker-java.properties` (Linux/macOS: `~/.docker-java.properties`)
+> with the line `api.version=1.44`, otherwise Testcontainers fails with "Could not find a valid Docker environment"
+> (Status 400). `scripts/run-red-green-evidence.ps1` does this automatically.
+
 ```bash
 mvn test                                   # all tests
 mvn -Dtest=IssueE14RaceTest test           # session 8: race against real PostgreSQL
@@ -54,6 +58,12 @@ Each session has a commit where the new test fails, then the fix:
 
 ```bash
 git checkout s8-red && mvn -Dtest=IssueE14RaceTest test ; git checkout main
+```
+
+All six runs in one go (Windows PowerShell), logs saved next to the repository in `lending-e14-evidence\`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run-red-green-evidence.ps1
 ```
 
 ## Documents
