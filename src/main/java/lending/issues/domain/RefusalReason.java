@@ -1,0 +1,8 @@
+package lending.issues.domain;
+
+/** Business reasons for refusing an issue. These are answers, not failures. */
+public enum RefusalReason {
+    UNKNOWN_ITEM,
+    NEEDS_INSPECTION,
+    ALREADY_ISSUED
+}
