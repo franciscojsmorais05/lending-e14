@@ -7,9 +7,11 @@ import org.springframework.context.annotation.Configuration;
 
 import lending.catalog.CatalogQueries;
 import lending.catalog.internal.JdbcCatalogQueries;
+import lending.issues.application.BeforeWriteHook;
 import lending.issues.application.IssueItemUseCase;
 import lending.issues.application.IssueRepository;
 import lending.issues.infra.JdbcIssueRepository;
+import lending.shared.Transactions;
 import lending.shared.jdbc.JdbcTransactions;
 
 /**
@@ -36,7 +38,8 @@ public class LendingConfiguration {
     }
 
     @Bean
-    public IssueItemUseCase issueItemUseCase(JdbcTransactions jdbcTransactions, IssueRepository issueRepository) {
-        return new IssueItemUseCase(jdbcTransactions, issueRepository);
+    public IssueItemUseCase issueItemUseCase(CatalogQueries catalogQueries, IssueRepository issueRepository,
+                                             Transactions transactions) {
+        return new IssueItemUseCase(catalogQueries, issueRepository, transactions, BeforeWriteHook.NONE);
     }
 }

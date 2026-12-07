@@ -4,13 +4,11 @@ import java.util.Optional;
 
 import lending.catalog.CatalogQueries;
 import lending.catalog.ItemView;
-import lending.catalog.internal.JdbcCatalogQueries;
 import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.IssueRule;
 import lending.issues.domain.RefusalReason;
 import lending.shared.Transactions;
-import lending.shared.jdbc.JdbcTransactions;
 
 /** Use case: issue one physical item (E-14) to a borrower at the desk. */
 public final class IssueItemUseCase {
@@ -26,11 +24,6 @@ public final class IssueItemUseCase {
         this.issueRepository = issueRepository;
         this.transactions = transactions;
         this.beforeWriteHook = beforeWriteHook;
-    }
-
-    /** "Convenience" constructor: builds the catalog adapter itself instead of receiving the port. */
-    public IssueItemUseCase(JdbcTransactions jdbcTransactions, IssueRepository issueRepository) {
-        this(new JdbcCatalogQueries(jdbcTransactions), issueRepository, jdbcTransactions, BeforeWriteHook.NONE);
     }
 
     public IssueResult issue(IssueCommand issueCommand) {
