@@ -11,6 +11,9 @@ public interface IssueRepository {
 
     boolean hasActiveIssue(String itemCode);
 
+    /** Issues of the student that are not returned yet. */
+    int countActiveIssuesOfStudent(String studentId);
+
     /** True if the student holds an item that is not returned and whose due date is before decidedAt. */
     boolean studentHasOverdueIssue(String studentId, Instant decidedAt);
 

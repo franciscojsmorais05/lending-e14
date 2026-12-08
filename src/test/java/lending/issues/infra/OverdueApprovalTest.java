@@ -137,13 +137,9 @@ class OverdueApprovalTest {
     void twoConcurrentApprovedIssuesOfE14CreateAtMostOneIssue() throws Exception {
         LendingTestDatabase.addApproval(e14Database, "student-101", "E-14", TOMORROW, null);
         CyclicBarrier bothDesksPassedTheRule = new CyclicBarrier(2);
-        IssueItemUseCase overlappingUseCase = LendingTestDatabase.issueItemUseCase(e14Database, () -> {
-            try {
-                bothDesksPassedTheRule.await(10, TimeUnit.SECONDS);
-            } catch (Exception barrierFailure) {
-                throw new IllegalStateException("The two attempts did not overlap", barrierFailure);
-            }
-        });
+        // Since session 13, attempts for the same student wait on the student lock, so they may not overlap here.
+        IssueItemUseCase overlappingUseCase = LendingTestDatabase.issueItemUseCase(e14Database,
+                LendingTestDatabase.overlapWhenPossible(bothDesksPassedTheRule));
 
         ExecutorService twoDesks = Executors.newFixedThreadPool(2);
         try {

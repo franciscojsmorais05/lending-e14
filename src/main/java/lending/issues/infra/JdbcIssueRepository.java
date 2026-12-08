@@ -19,6 +19,9 @@ public final class JdbcIssueRepository implements IssueRepository {
     private static final String HAS_ACTIVE_ISSUE =
             "select exists (select 1 from issue where item_code = ? and returned_at is null)";
 
+    private static final String COUNT_ACTIVE_ISSUES_OF_STUDENT =
+            "select count(*) from issue where student_id = ? and returned_at is null";
+
     private static final String STUDENT_HAS_OVERDUE_ISSUE = """
             select exists (select 1 from issue
                            where student_id = ? and returned_at is null and due_at < ?)""";
@@ -57,6 +60,19 @@ public final class JdbcIssueRepository implements IssueRepository {
                 try (ResultSet issueRows = issueStatement.executeQuery()) {
                     issueRows.next();
                     return issueRows.getBoolean(1);
+                }
+            }
+        });
+    }
+
+    @Override
+    public int countActiveIssuesOfStudent(String studentId) {
+        return jdbcTransactions.withConnection(dbConnection -> {
+            try (PreparedStatement countStatement = dbConnection.prepareStatement(COUNT_ACTIVE_ISSUES_OF_STUDENT)) {
+                countStatement.setString(1, studentId);
+                try (ResultSet activeIssueCount = countStatement.executeQuery()) {
+                    activeIssueCount.next();
+                    return activeIssueCount.getInt(1);
                 }
             }
         });

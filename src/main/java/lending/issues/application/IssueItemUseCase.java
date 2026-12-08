@@ -43,12 +43,13 @@ public final class IssueItemUseCase {
             Optional<ItemView> requestedItem = catalogQueries.findItem(issueCommand.itemCode());
             boolean itemAlreadyOut = requestedItem.isPresent() && issueRepository.hasActiveIssue(issueCommand.itemCode());
             boolean studentHasOverdueItem = issueRepository.studentHasOverdueIssue(issueCommand.studentId(), decidedAt);
+            int studentActiveIssues = issueRepository.countActiveIssuesOfStudent(issueCommand.studentId());
             List<StaffApproval> studentApprovals = studentHasOverdueItem
                     ? staffApprovalRepository.lockApprovalsOfStudent(issueCommand.studentId())
                     : List.of();
 
             LendingSituation lendingSituation = new LendingSituation(issueCommand.studentId(), issueCommand.itemCode(),
-                    requestedItem, itemAlreadyOut, studentHasOverdueItem, studentApprovals, decidedAt);
+                    requestedItem, itemAlreadyOut, studentHasOverdueItem, studentActiveIssues, studentApprovals, decidedAt);
             Optional<RefusalReason> refusalReason = IssueRule.whyItCannotBeLent(lendingSituation);
             if (refusalReason.isPresent()) {
                 return new IssueResult.Refused(refusalReason.get());

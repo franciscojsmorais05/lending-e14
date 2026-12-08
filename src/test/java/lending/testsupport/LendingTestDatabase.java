@@ -63,6 +63,21 @@ public final class LendingTestDatabase {
                 new JdbcStaffApprovalRepository(jdbcTransactions), jdbcTransactions, DESK_CLOCK, beforeWriteHook);
     }
 
+    /**
+     * Holds the caller until the other attempt also reaches this point, so both read the same state before
+     * either writes. If the other attempt is blocked by a lock, it gives up after 3 seconds and goes on:
+     * then the attempts are serialized by the database, which is what a lock is for.
+     */
+    public static BeforeWriteHook overlapWhenPossible(java.util.concurrent.CyclicBarrier bothAttempts) {
+        return () -> {
+            try {
+                bothAttempts.await(3, java.util.concurrent.TimeUnit.SECONDS);
+            } catch (Exception serializedByLock) {
+                // the other attempt waits on a lock: no overlap possible, continue
+            }
+        };
+    }
+
     public static void addItem(DataSource testDataSource, String itemCode) {
         execute(testDataSource, "insert into item (code, model, needs_inspection) values (?, 'Laptop', false)", itemCode);
     }

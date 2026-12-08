@@ -89,6 +89,7 @@ public class IssueController {
             case NEEDS_INSPECTION -> "The item needs inspection before it can be issued.";
             case UNKNOWN_ITEM -> "No item with this code.";
             case STUDENT_HAS_OVERDUE_ITEM -> "The student has an overdue item and no valid staff approval for this item.";
+            case ACTIVE_ISSUE_LIMIT_REACHED -> "The student already has the maximum number of active issues.";
         });
         problemResponse.setTitle("Issue refused");
         problemResponse.setProperty("reason", refusalReason.name());

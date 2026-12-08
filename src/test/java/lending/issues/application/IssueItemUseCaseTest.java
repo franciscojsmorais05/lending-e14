@@ -99,6 +99,11 @@ class IssueItemUseCaseTest {
         }
 
         @Override
+        public int countActiveIssuesOfStudent(String studentId) {
+            return 0;
+        }
+
+        @Override
         public boolean studentHasOverdueIssue(String studentId, Instant decidedAt) {
             return false;
         }

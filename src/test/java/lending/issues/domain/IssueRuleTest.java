@@ -18,11 +18,11 @@ class IssueRuleTest {
     private static final Instant TOMORROW = DESK_TIME.plusSeconds(24 * 3600);
 
     private static LendingSituation e14For101(Optional<ItemView> requestedItem, boolean itemAlreadyOut) {
-        return new LendingSituation("student-101", "E-14", requestedItem, itemAlreadyOut, false, List.of(), DESK_TIME);
+        return new LendingSituation("student-101", "E-14", requestedItem, itemAlreadyOut, false, 0, List.of(), DESK_TIME);
     }
 
     private static LendingSituation e14ForOverdueStudent101(StaffApproval... studentApprovals) {
-        return new LendingSituation("student-101", "E-14", Optional.of(E14_AVAILABLE), false, true,
+        return new LendingSituation("student-101", "E-14", Optional.of(E14_AVAILABLE), false, true, 1,
                 List.of(studentApprovals), DESK_TIME);
     }
 
@@ -99,8 +99,32 @@ class IssueRuleTest {
     @Test
     void approvalDoesNotOverrideAnItemThatIsAlreadyOut() {
         LendingSituation e14AlreadyOut = new LendingSituation("student-101", "E-14", Optional.of(E14_AVAILABLE),
-                true, true, List.of(approval("student-101", "E-14", TOMORROW, null)), DESK_TIME);
+                true, true, 1, List.of(approval("student-101", "E-14", TOMORROW, null)), DESK_TIME);
 
         assertEquals(Optional.of(RefusalReason.ALREADY_ISSUED), IssueRule.whyItCannotBeLent(e14AlreadyOut));
+    }
+
+    // ---- Session 13: at most two active issues per student ----
+
+    private static LendingSituation e14ForStudentWithActiveIssues(int studentActiveIssues) {
+        return new LendingSituation("student-101", "E-14", Optional.of(E14_AVAILABLE), false, false,
+                studentActiveIssues, List.of(), DESK_TIME);
+    }
+
+    @Test
+    void studentWithNoActiveIssueMayBorrowE14() {
+        assertEquals(Optional.empty(), IssueRule.whyItCannotBeLent(e14ForStudentWithActiveIssues(0)));
+    }
+
+    @Test
+    void studentWithOneActiveIssueMayBorrowE14() {
+        assertEquals(Optional.empty(), IssueRule.whyItCannotBeLent(e14ForStudentWithActiveIssues(1)));
+    }
+
+    /** Boundary: with two active issues the third is refused. Kills the "count <= 2" mutant. */
+    @Test
+    void thirdIssueIsRefusedForStudentWithTwoActiveIssues() {
+        assertEquals(Optional.of(RefusalReason.ACTIVE_ISSUE_LIMIT_REACHED),
+                IssueRule.whyItCannotBeLent(e14ForStudentWithActiveIssues(2)));
     }
 }
