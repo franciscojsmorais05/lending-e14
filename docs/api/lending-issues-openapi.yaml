@@ -45,8 +45,8 @@ paths:
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Refusal" } } }
         "409":
           description: >
-            Business refusal, final, do not retry. reason is ALREADY_ISSUED, NEEDS_INSPECTION or
-            STUDENT_HAS_OVERDUE_ITEM.
+            Business refusal, final, do not retry. reason is ALREADY_ISSUED, NEEDS_INSPECTION,
+            STUDENT_HAS_OVERDUE_ITEM or ACTIVE_ISSUE_LIMIT_REACHED.
           content: { application/problem+json: { schema: { $ref: "#/components/schemas/Refusal" } } }
         "422":
           description: The Idempotency-Key was already used with different data.
@@ -108,4 +108,4 @@ components:
           properties:
             reason:
               type: string
-              enum: [UNKNOWN_ITEM, NEEDS_INSPECTION, ALREADY_ISSUED, STUDENT_HAS_OVERDUE_ITEM]
+              enum: [UNKNOWN_ITEM, NEEDS_INSPECTION, ALREADY_ISSUED, STUDENT_HAS_OVERDUE_ITEM, ACTIVE_ISSUE_LIMIT_REACHED]

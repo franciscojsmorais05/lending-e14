@@ -32,3 +32,15 @@ in `JdbcIssueRepository`. `IssueRule` only gives the reason when the data it rea
 - *Server crashes before commit.* Nothing is stored (one transaction), so the retry with the same key
   is treated as new.
 - *Why not retry 409?* It is a business answer, and repeating it gives the same answer.
+
+## Session 11 variants
+
+- *Revoked approval.* `StaffApproval.authorizes()` returns false, so the result is `409 STUDENT_HAS_OVERDUE_ITEM` and nothing is written. Test: `revokedApprovalIsRefusedAndWritesNothing`. A revocation at the same moment as the issue waits on the `FOR SHARE` lock.
+- *Approval for another student.* The same refusal. Test: `approvalForAnotherStudentDoesNotCount`. Change location if the rule changes: `StaffApproval.authorizes()`.
+
+## Session 13 variants
+
+- *Changed limit, ex: 3.* Change `IssueRule.MAX_ACTIVE_ISSUES_PER_STUDENT`. The tests to change are the boundary tests (`thirdIssueIsRefused...` becomes "fourth") and the concurrency test, which then starts from count 2. The lock stays the same.
+- *Issue cancellation.* A cancelled issue must stop counting as active. The count query `returned_at is null` would need `and cancelled_at is null`. New test: cancel one of two active issues, then a new issue succeeds.
+- *Where is the limit protected?* `JdbcIssueRepository.lockIssuesOfStudent`, the first call in `IssueItemUseCase.issue()`.
+

@@ -1,4 +1,4 @@
-# Lending System — E-14 vertical slice (sessions 8–12)
+# Lending System — E-14 vertical slice (sessions 8–13)
 
 Team: Óscar Gonçalves, José Pinheiro, Francisco Morais.
 
@@ -24,6 +24,7 @@ with "Could not find a valid Docker environment" (status 400). The evidence scri
 
 ```bash
 mvn test                                        # all tests
+mvn -Dtest=IssueRuleTest,ActiveIssueLimitTest test  # session 13: limit of two active issues
 mvn -Dtest=DemoPathsTest test                   # session 12: success, refusal, safe retry, with stored state
 mvn -Dtest=IssueRuleTest,OverdueApprovalTest test   # session 11
 mvn -Dtest=LostResponseRetryTest test           # session 10
@@ -52,7 +53,8 @@ curl -i -X POST localhost:8080/issues/1/return
 
 | What | Where |
 |---|---|
-| Issue rules R1–R4 | `lending.issues.domain.IssueRule`, `StaffApproval` (plain Java) |
+| Active-issue limit and its lock | `IssueRule.studentMayTakeAnotherIssue`, `JdbcIssueRepository.lockIssuesOfStudent` |
+| Issue rules R1–R5 | `lending.issues.domain.IssueRule`, `StaffApproval` (plain Java) |
 | One active issue per item | `db/lending-schema.sql` → index `one_active_issue_per_item`; `JdbcIssueRepository.INSERT_ISSUE` |
 | Staff approvals, locked `FOR SHARE` | `JdbcStaffApprovalRepository` |
 | Catalog public contract | `lending.catalog.CatalogQueries`, `ItemView` |
@@ -70,12 +72,14 @@ curl -i -X POST localhost:8080/issues/1/return
 | `s11-refactor` | refactoring only: all tests pass |
 | `s11-red` / `s11-green` | `IssueRuleTest` and `OverdueApprovalTest` fail on the approval cases / pass |
 | `s12` | final package: all tests pass, `DemoPathsTest` prints the three paths |
+| `s13-red` / `s13-unlocked` / `s13-green` | limit tests fail / concurrency fails without the lock / pass |
 
 ## Documents
 
 - `docs/session-08-design-note.md`, `session-09-boundary-note.md`, `session-10-adr-002-retries.md`
 - `docs/session-11-rule-change.md`: cases, hypotheses, refactoring order, artifact decisions
 - `docs/session-12-final-package.md`: demo paths, artifacts, review comment, new class rule
+- `docs/session-13-active-issue-limit.md`: prediction table, lock choice, mutation trial, retry checks
 - `docs/architecture-c4.md`, `docs/adr-001-one-modular-application.md`, `docs/api/lending-issues-openapi.yaml`, `docs/lending-rules.md`
 - `docs/individual-notes/`: one note per member for sessions 11 and 12
 - `docs/in-class-prep.md`: possible in-class variants and where to look

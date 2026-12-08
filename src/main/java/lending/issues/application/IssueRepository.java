@@ -11,6 +11,12 @@ public interface IssueRepository {
 
     boolean hasActiveIssue(String itemCode);
 
+    /**
+     * Makes every other issue attempt for the same student wait until this transaction ends, so the
+     * active-issue count read next cannot change before the insert. Must be the first call in the transaction.
+     */
+    void lockIssuesOfStudent(String studentId);
+
     /** Issues of the student that are not returned yet. */
     int countActiveIssuesOfStudent(String studentId);
 

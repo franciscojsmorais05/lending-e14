@@ -39,6 +39,8 @@ public final class IssueItemUseCase {
 
     public IssueResult issue(IssueCommand issueCommand) {
         return transactions.inTransaction(() -> {
+            // Session 13: serialize attempts of the same student, so "count < 2, then insert" holds.
+            issueRepository.lockIssuesOfStudent(issueCommand.studentId());
             Instant decidedAt = lendingClock.instant();
             Optional<ItemView> requestedItem = catalogQueries.findItem(issueCommand.itemCode());
             boolean itemAlreadyOut = requestedItem.isPresent() && issueRepository.hasActiveIssue(issueCommand.itemCode());

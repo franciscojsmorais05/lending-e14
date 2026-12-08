@@ -99,6 +99,10 @@ class IssueItemUseCaseTest {
         }
 
         @Override
+        public void lockIssuesOfStudent(String studentId) {
+        }
+
+        @Override
         public int countActiveIssuesOfStudent(String studentId) {
             return 0;
         }

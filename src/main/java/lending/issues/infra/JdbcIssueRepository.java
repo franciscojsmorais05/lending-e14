@@ -19,6 +19,13 @@ public final class JdbcIssueRepository implements IssueRepository {
     private static final String HAS_ACTIVE_ISSUE =
             "select exists (select 1 from issue where item_code = ? and returned_at is null)";
 
+    /*
+     * LIMIT PROTECTION. A transaction-level advisory lock keyed by the student: a second transaction for the
+     * same student waits here until the first commits or rolls back, then counts again. Different students
+     * do not wait for each other. 1013 is a fixed namespace for "issues of a student".
+     */
+    private static final String LOCK_ISSUES_OF_STUDENT = "select pg_advisory_xact_lock(1013, hashtext(?))";
+
     private static final String COUNT_ACTIVE_ISSUES_OF_STUDENT =
             "select count(*) from issue where student_id = ? and returned_at is null";
 
@@ -61,6 +68,17 @@ public final class JdbcIssueRepository implements IssueRepository {
                     issueRows.next();
                     return issueRows.getBoolean(1);
                 }
+            }
+        });
+    }
+
+    @Override
+    public void lockIssuesOfStudent(String studentId) {
+        jdbcTransactions.withConnection(dbConnection -> {
+            try (PreparedStatement lockStatement = dbConnection.prepareStatement(LOCK_ISSUES_OF_STUDENT)) {
+                lockStatement.setString(1, studentId);
+                lockStatement.executeQuery().close();
+                return null;
             }
         });
     }
