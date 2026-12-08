@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Optional;
 
 import lending.issues.domain.NewIssue;
+import lending.issues.domain.ReturnResult;
 
 /** Persistence port of the issues module. */
 public interface IssueRepository {
@@ -18,4 +19,7 @@ public interface IssueRepository {
      * Returns the new issue id, or empty when another active issue already exists.
      */
     Optional<Long> insertIfNoActiveIssue(NewIssue newIssue);
+
+    /** Closes the issue at returnedAt, or reports that it was already returned or does not exist. */
+    ReturnResult markReturned(long issueId, java.time.Instant returnedAt);
 }

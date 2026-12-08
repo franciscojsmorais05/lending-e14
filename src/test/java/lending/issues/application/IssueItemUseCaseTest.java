@@ -22,6 +22,7 @@ import lending.issues.domain.IssueCommand;
 import lending.issues.domain.NewIssue;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.RefusalReason;
+import lending.issues.domain.ReturnResult;
 import lending.issues.domain.StaffApproval;
 import lending.shared.Transactions;
 
@@ -100,6 +101,11 @@ class IssueItemUseCaseTest {
         @Override
         public boolean studentHasOverdueIssue(String studentId, Instant decidedAt) {
             return false;
+        }
+
+        @Override
+        public ReturnResult markReturned(long issueId, Instant returnedAt) {
+            throw new UnsupportedOperationException("not used by these tests");
         }
 
         @Override

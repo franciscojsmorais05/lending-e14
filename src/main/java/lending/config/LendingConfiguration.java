@@ -13,6 +13,7 @@ import lending.issues.application.IdempotencyStore;
 import lending.issues.application.IdempotentIssue;
 import lending.issues.application.IssueItemUseCase;
 import lending.issues.application.IssueRepository;
+import lending.issues.application.ReturnItemUseCase;
 import lending.issues.application.StaffApprovalRepository;
 import lending.issues.infra.JdbcIdempotencyStore;
 import lending.issues.infra.JdbcIssueRepository;
@@ -70,5 +71,11 @@ public class LendingConfiguration {
     public IdempotentIssue idempotentIssue(IssueItemUseCase issueItemUseCase, IdempotencyStore idempotencyStore,
                                            Transactions transactions) {
         return new IdempotentIssue(issueItemUseCase, idempotencyStore, transactions);
+    }
+
+    @Bean
+    public ReturnItemUseCase returnItemUseCase(IssueRepository issueRepository, Transactions transactions,
+                                               Clock lendingClock) {
+        return new ReturnItemUseCase(issueRepository, transactions, lendingClock);
     }
 }

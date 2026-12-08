@@ -10,6 +10,7 @@ import java.util.Optional;
 
 import lending.issues.application.IssueRepository;
 import lending.issues.domain.NewIssue;
+import lending.issues.domain.ReturnResult;
 import lending.shared.jdbc.JdbcTransactions;
 
 /** JDBC adapter of the issues persistence port (PostgreSQL). */
@@ -35,6 +36,12 @@ public final class JdbcIssueRepository implements IssueRepository {
             values (?, ?, ?, ?, ?, ?)
             on conflict (item_code) where returned_at is null do nothing
             returning id""";
+
+    private static final String MARK_RETURNED = """
+            update issue set returned_at = ? where id = ? and returned_at is null
+            returning item_code, returned_at""";
+
+    private static final String FIND_RETURNED_ISSUE = "select item_code, returned_at from issue where id = ?";
 
     private final JdbcTransactions jdbcTransactions;
 
@@ -85,6 +92,32 @@ public final class JdbcIssueRepository implements IssueRepository {
                 }
                 try (ResultSet issueRows = issueStatement.executeQuery()) {
                     return issueRows.next() ? Optional.of(issueRows.getLong(1)) : Optional.<Long>empty();
+                }
+            }
+        });
+    }
+
+    @Override
+    public ReturnResult markReturned(long issueId, Instant returnedAt) {
+        return jdbcTransactions.withConnection(dbConnection -> {
+            try (PreparedStatement returnStatement = dbConnection.prepareStatement(MARK_RETURNED)) {
+                returnStatement.setObject(1, asTimestamp(returnedAt));
+                returnStatement.setLong(2, issueId);
+                try (ResultSet returnedRow = returnStatement.executeQuery()) {
+                    if (returnedRow.next()) {
+                        return new ReturnResult.Returned(issueId, returnedRow.getString("item_code"),
+                                returnedRow.getObject("returned_at", OffsetDateTime.class).toInstant(), false);
+                    }
+                }
+            }
+            try (PreparedStatement findStatement = dbConnection.prepareStatement(FIND_RETURNED_ISSUE)) {
+                findStatement.setLong(1, issueId);
+                try (ResultSet earlierReturnRow = findStatement.executeQuery()) {
+                    if (!earlierReturnRow.next()) {
+                        return new ReturnResult.UnknownIssue(issueId);
+                    }
+                    return new ReturnResult.Returned(issueId, earlierReturnRow.getString("item_code"),
+                            earlierReturnRow.getObject("returned_at", OffsetDateTime.class).toInstant(), true);
                 }
             }
         });

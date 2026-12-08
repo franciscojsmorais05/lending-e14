@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: Lending System - issues
+  version: "1.0"
+  description: >
+    Two operations of the E-14 slice: issue an item and return it.
+    Errors use RFC 9457 problem details (application/problem+json).
+    The caller is a staff member at the desk. Authentication with an access token is outside this slice:
+    the token identifies who calls, the Idempotency-Key identifies one intent and is not secret.
+paths:
+  /issues:
+    post:
+      operationId: issueItem
+      summary: Issue one physical item to one student
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: One client intent. Repeat the same key with the same data after a timeout.
+          schema: { type: string, minLength: 1, maxLength: 100 }
+        - name: X-Attempt
+          in: header
+          required: false
+          description: Attempt number, only written to the operation log.
+          schema: { type: integer, default: 1 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/IssueRequest" }
+      responses:
+        "201":
+          description: Issued. On a retry with the same key and data, the first answer is replayed.
+          headers:
+            Location: { schema: { type: string }, description: /issues/{issueId} }
+            Idempotent-Replayed: { schema: { type: boolean } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/IssueResponse" }
+        "400":
+          description: Missing or invalid field or header.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "404":
+          description: "Refused: reason UNKNOWN_ITEM."
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Refusal" } } }
+        "409":
+          description: >
+            Business refusal, final, do not retry. reason is ALREADY_ISSUED, NEEDS_INSPECTION or
+            STUDENT_HAS_OVERDUE_ITEM.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Refusal" } } }
+        "422":
+          description: The Idempotency-Key was already used with different data.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+        "503":
+          description: Temporarily unavailable, outcome unknown. Retry with the same key.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+  /issues/{issueId}/return:
+    post:
+      operationId: returnItem
+      summary: Record that the item of this issue came back
+      description: Returning twice is harmless; the second answer carries the first return time.
+      parameters:
+        - name: issueId
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        "200":
+          description: Returned now, or already returned before.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReturnResponse" }
+        "404":
+          description: No issue with this id.
+          content: { application/problem+json: { schema: { $ref: "#/components/schemas/Problem" } } }
+components:
+  schemas:
+    IssueRequest:
+      type: object
+      required: [itemCode, staffId, studentId]
+      properties:
+        itemCode: { type: string, example: E-14 }
+        staffId: { type: string, example: staff-1 }
+        studentId: { type: string, example: student-101 }
+    IssueResponse:
+      type: object
+      properties:
+        issueId: { type: integer, format: int64 }
+        itemCode: { type: string }
+    ReturnResponse:
+      type: object
+      properties:
+        issueId: { type: integer, format: int64 }
+        itemCode: { type: string }
+        returnedAt: { type: string, format: date-time }
+        alreadyReturned: { type: boolean }
+    Problem:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+    Refusal:
+      allOf:
+        - $ref: "#/components/schemas/Problem"
+        - type: object
+          properties:
+            reason:
+              type: string
+              enum: [UNKNOWN_ITEM, NEEDS_INSPECTION, ALREADY_ISSUED, STUDENT_HAS_OVERDUE_ITEM]

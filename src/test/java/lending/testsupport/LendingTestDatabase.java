@@ -113,6 +113,29 @@ public final class LendingTestDatabase {
         }
     }
 
+    /** The issue table as text lines, to show the stored state in test output. */
+    public static String issueTableState(DataSource testDataSource) {
+        StringBuilder tableState = new StringBuilder("issue table:");
+        try (Connection dbConnection = testDataSource.getConnection();
+             PreparedStatement issueQuery = dbConnection.prepareStatement(
+                     "select id, item_code, student_id, returned_at is not null as returned, approval_id from issue order by id");
+             ResultSet issueRows = issueQuery.executeQuery()) {
+            boolean anyRow = false;
+            while (issueRows.next()) {
+                anyRow = true;
+                tableState.append(String.format("%n    id=%d item=%s student=%s returned=%b approval=%s",
+                        issueRows.getLong("id"), issueRows.getString("item_code"), issueRows.getString("student_id"),
+                        issueRows.getBoolean("returned"), issueRows.getObject("approval_id")));
+            }
+            if (!anyRow) {
+                tableState.append(" (empty)");
+            }
+        } catch (SQLException failure) {
+            throw new IllegalStateException("Cannot read the issue table", failure);
+        }
+        return tableState.toString();
+    }
+
     public static long activeIssues(DataSource testDataSource, String itemCode) {
         return count(testDataSource,
                 "select count(*) from issue where item_code = ? and returned_at is null", itemCode);
