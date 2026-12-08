@@ -7,6 +7,7 @@ import lending.catalog.ItemView;
 import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.IssueRule;
+import lending.issues.domain.LendingSituation;
 import lending.issues.domain.RefusalReason;
 import lending.shared.Transactions;
 
@@ -31,7 +32,8 @@ public final class IssueItemUseCase {
             Optional<ItemView> requestedItem = catalogQueries.findItem(issueCommand.itemCode());
             boolean itemAlreadyOut = requestedItem.isPresent() && issueRepository.hasActiveIssue(issueCommand.itemCode());
 
-            Optional<RefusalReason> refusalReason = IssueRule.whyItCannotBeLent(requestedItem, itemAlreadyOut);
+            Optional<RefusalReason> refusalReason = IssueRule.whyItCannotBeLent(
+                    new LendingSituation(requestedItem, itemAlreadyOut));
             if (refusalReason.isPresent()) {
                 return new IssueResult.Refused(refusalReason.get());
             }
