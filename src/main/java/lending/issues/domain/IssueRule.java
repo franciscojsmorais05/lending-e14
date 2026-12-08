@@ -26,9 +26,20 @@ public final class IssueRule {
         if (lendingSituation.itemAlreadyOut()) {
             return Optional.of(RefusalReason.ALREADY_ISSUED);
         }
-        if (lendingSituation.studentHasOverdueItem()) {
+        if (lendingSituation.studentHasOverdueItem() && approvalAllowingOverdue(lendingSituation).isEmpty()) {
             return Optional.of(RefusalReason.STUDENT_HAS_OVERDUE_ITEM);
         }
         return Optional.empty();
+    }
+
+    /** The written staff approval that lets a student with an overdue item borrow this item, if any. */
+    public static Optional<StaffApproval> approvalAllowingOverdue(LendingSituation lendingSituation) {
+        if (!lendingSituation.studentHasOverdueItem()) {
+            return Optional.empty();
+        }
+        return lendingSituation.studentApprovals().stream()
+                .filter(staffApproval -> staffApproval.authorizes(
+                        lendingSituation.studentId(), lendingSituation.itemCode(), lendingSituation.decidedAt()))
+                .findFirst();
     }
 }

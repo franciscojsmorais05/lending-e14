@@ -57,7 +57,8 @@ public final class IssueItemUseCase {
             // Reading "available" above does not reserve the item.
             beforeWriteHook.beforeWrite();
 
-            Optional<Long> usedApprovalId = Optional.empty();
+            Optional<Long> usedApprovalId = IssueRule.approvalAllowingOverdue(lendingSituation)
+                    .map(StaffApproval::approvalId);
             NewIssue newIssue = new NewIssue(issueCommand.itemCode(), issueCommand.staffId(), issueCommand.studentId(),
                     decidedAt, decidedAt.plus(IssueRule.STANDARD_LOAN_PERIOD), usedApprovalId);
             return issueRepository.insertIfNoActiveIssue(newIssue)
