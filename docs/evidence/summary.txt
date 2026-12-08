@@ -4,3 +4,12 @@ s9-red     ModuleBoundaryTest     result=FAIL expected=FAIL
 s9-green                          result=PASS expected=PASS
 s10-red    LostResponseRetryTest  result=FAIL expected=FAIL
 s10-green                         result=PASS expected=PASS
+s11-refactor                                                  result=PASS expected=PASS
+s11-red                  IssueRuleTest,OverdueApprovalTest    result=FAIL expected=FAIL
+s11-green                                                     result=PASS expected=PASS
+s12                                                           result=PASS expected=PASS
+s13-red                  IssueRuleTest,ActiveIssueLimitTest   result=FAIL expected=FAIL
+s13-unlocked             ActiveIssueLimitTest                 result=FAIL expected=FAIL
+s13-green                                                     result=PASS expected=PASS
+mutant-limit-boundary    IssueRuleTest,ActiveIssueLimitTest   result=FAIL expected=FAIL
+mutant-no-student-lock   ActiveIssueLimitTest                 result=FAIL expected=FAIL

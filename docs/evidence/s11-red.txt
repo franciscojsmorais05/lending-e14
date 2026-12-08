@@ -1,0 +1,134 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 30 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 9 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.issues.domain.IssueRuleTest
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.032 s <<< FAILURE! -- in lending.issues.domain.IssueRuleTest
+[ERROR] lending.issues.domain.IssueRuleTest.validApprovalForStudentAndE14LetsOverdueStudentBorrowE14 -- Time elapsed: 0.032 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <Optional.empty> but was: <Optional[STUDENT_HAS_OVERDUE_ITEM]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at lending.issues.domain.IssueRuleTest.validApprovalForStudentAndE14LetsOverdueStudentBorrowE14(IssueRuleTest.java:71)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running lending.issues.infra.OverdueApprovalTest
+00:13:19.807 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+00:13:19.807 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+00:13:19.839 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.3
+00:13:19.967 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+00:13:20.172 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+00:13:20.172 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+00:13:20.188 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 6778 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+00:13:20.255 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Creating container for image: testcontainers/ryuk:0.9.0
+00:13:20.332 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.9.0, configFile: %USERPROFILE%\.docker\config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Unrecognized token 'credentials': was expecting ('true', 'false' or 'null')
+ at [Source: credentials not found in native keychain; line: 1, column: 12]
+00:13:20.423 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 is starting: 8a4b067296e7dfc3ff1ff37734599043d0f63ca90b239b67272117492f9ace88
+00:13:20.656 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 started in PT0.4007273S
+00:13:20.662 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+00:13:20.662 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+00:13:20.662 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+00:13:20.662 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+00:13:20.713 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: 69bee485a945ad33d65c4939e77767047f33065303b23ba9ca5d93c9096a00b6
+00:13:21.681 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.0193897S
+00:13:21.681 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:56996/test?loggerLevel=OFF)
+[concurrent approved issues] E-14 issue rows=0, active E-14 issues=0, E-14 issues with approval=0
+[no approval] E-14 issue rows=0, active E-14 issues=0, E-14 issues with approval=0
+mvn.cmd : dez. 08, 2026 12:13:22 DA MANH├ lending.issues.application.IdempotentIssue issue
+At %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\scripts\run-red-green-evidence.ps1:136 
+char:9
++         & $mavenCmd -B "-Dtest=$($evidenceRun.Test)" test 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (dez. 08, 2026 1...tentIssue issue:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: issue operation=intent-approved-e14 attempt=1 item=E-14 outcome=fresh:refused:STUDENT_HAS_OVERDUE_ITEM
+[checked log entry] issue operation=intent-approved-e14 attempt=1 item=E-14 outcome=fresh:refused:STUDENT_HAS_OVERDUE_ITEM
+[valid approval] E-14 issue rows=0, active E-14 issues=0, E-14 issues with approval=0
+[ERROR] Tests run: 8, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.333 s <<< FAILURE! -- in lending.issues.infra.OverdueApprovalTest
+[ERROR] lending.issues.infra.OverdueApprovalTest.twoConcurrentApprovedIssuesOfE14CreateAtMostOneIssue -- Time elapsed: 0.319 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: [Refused[reason=STUDENT_HAS_OVERDUE_ITEM], Refused[reason=STUDENT_HAS_OVERDUE_ITEM]] ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at lending.issues.infra.OverdueApprovalTest.twoConcurrentApprovedIssuesOfE14CreateAtMostOneIssue(OverdueApprovalTest.java:157)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] lending.issues.infra.OverdueApprovalTest.validApprovalIssuesE14AndRecordsWhichApprovalWasUsed -- Time elapsed: 0.173 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected type, expected: <lending.issues.domain.IssueResult.Issued> but was: <lending.issues.domain.IssueResult.Refused>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:49)
+	at org.junit.jupiter.api.AssertInstanceOf.assertInstanceOf(AssertInstanceOf.java:31)
+	at org.junit.jupiter.api.Assertions.assertInstanceOf(Assertions.java:3583)
+	at lending.issues.infra.OverdueApprovalTest.validApprovalIssuesE14AndRecordsWhichApprovalWasUsed(OverdueApprovalTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   IssueRuleTest.validApprovalForStudentAndE14LetsOverdueStudentBorrowE14:71 expected: <Optional.empty> but was: <Optional[STUDENT_HAS_OVERDUE_ITEM]>
+[ERROR]   OverdueApprovalTest.twoConcurrentApprovedIssuesOfE14CreateAtMostOneIssue:157 [Refused[reason=STUDENT_HAS_OVERDUE_ITEM], Refused[reason=STUDENT_HAS_OVERDUE_ITEM]] ==> expected: <1> but was: <0>
+[ERROR]   OverdueApprovalTest.validApprovalIssuesE14AndRecordsWhichApprovalWasUsed:78 Unexpected type, expected: <lending.issues.domain.IssueResult.Issued> but was: <lending.issues.domain.IssueResult.Refused>
+[INFO] 
+[ERROR] Tests run: 19, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.899 s
+[INFO] Finished at: 2026-12-08T00:13:23Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lending-e14: There are test failures.
+[ERROR] 
+[ERROR] Please refer to %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,127 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.config.WiringTest
+00:13:06.597 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [lending.config.WiringTest]: WiringTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:13:06.642 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+00:13:06.642 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+00:13:06.689 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.3
+00:13:06.826 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+00:13:07.064 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+00:13:07.065 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+00:13:07.081 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 6778 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+00:13:07.151 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Creating container for image: testcontainers/ryuk:0.9.0
+00:13:07.253 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.9.0, configFile: %USERPROFILE%\.docker\config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Unrecognized token 'credentials': was expecting ('true', 'false' or 'null')
+ at [Source: credentials not found in native keychain; line: 1, column: 12]
+00:13:07.366 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 is starting: f1dded61f0604b24e123a1fd5e610c74e81ea69ee4239ba239e8a95fe99ced1f
+00:13:07.648 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 started in PT0.49716S
+00:13:07.652 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+00:13:07.652 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+00:13:07.652 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+00:13:07.758 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration lending.LendingApplication for test class lending.config.WiringTest
+00:13:07.819 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+00:13:07.872 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: c144cc758e3b40e72e957a84f0eb60a8dfef8ed68e4314931644a93853f83e6f
+00:13:09.035 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT1.2158683S
+00:13:09.036 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:56855/test?loggerLevel=OFF)
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-08T00:13:09.276Z  INFO 20336 --- [lending-e14] [           main] lending.config.WiringTest                : Starting WiringTest using Java 21.0.13.1 with PID 20336 (started by <user> in %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission)
+2026-12-08T00:13:09.278Z  INFO 20336 --- [lending-e14] [           main] lending.config.WiringTest                : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T00:13:09.942Z  INFO 20336 --- [lending-e14] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T00:13:10.082Z  INFO 20336 --- [lending-e14] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@b428830
+2026-12-08T00:13:10.083Z  INFO 20336 --- [lending-e14] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T00:13:10.176Z  INFO 20336 --- [lending-e14] [           main] lending.config.WiringTest                : Started WiringTest in 1.122 seconds (process running for 4.377)
+mvn.cmd : WARNING: A Java agent has been loaded dynamically 
+(%USERPROFILE%\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+At %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\scripts\run-red-green-evidence.ps1:138 
+char:9
++         & $mavenCmd -B test 2>&1 | Out-File -FilePath $runLogFile -En ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A Java...nt-1.14.19.jar):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has 
+been appended
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.577 s -- in lending.config.WiringTest
+[INFO] Running lending.issues.application.IssueItemUseCaseTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in lending.issues.application.IssueItemUseCaseTest
+[INFO] Running lending.issues.domain.IssueRuleTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in lending.issues.domain.IssueRuleTest
+[INFO] Running lending.issues.infra.IssueAfterReturnTest
+2026-12-08T00:13:11.137Z  INFO 20336 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-08T00:13:11.205Z  INFO 20336 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: f74eca46be6870749f7ef28ddada1d58e5471fae6a9f7dc09114a9f9c834df32
+2026-12-08T00:13:12.159Z  INFO 20336 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.0218357S
+2026-12-08T00:13:12.159Z  INFO 20336 --- [lending-e14] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:56869/test?loggerLevel=OFF)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.228 s -- in lending.issues.infra.IssueAfterReturnTest
+[INFO] Running lending.issues.infra.IssueE14RaceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.484 s -- in lending.issues.infra.IssueE14RaceTest
+[INFO] Running lending.issues.infra.LostResponseRetryTest
+2026-12-08T00:13:12.931Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-1 attempt=1 item=E-14 outcome=fresh:issued#1
+2026-12-08T00:13:12.944Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-2 attempt=1 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+2026-12-08T00:13:13.030Z  INFO 20336 --- [lending-e14] [pool-7-thread-2] l.issues.application.IdempotentIssue     : issue operation=intent-parallel attempt=3 item=E-14 outcome=fresh:issued#1
+2026-12-08T00:13:13.033Z  INFO 20336 --- [lending-e14] [pool-7-thread-1] l.issues.application.IdempotentIssue     : issue operation=intent-parallel attempt=2 item=E-14 outcome=replayed:issued#1
+2026-12-08T00:13:13.122Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-7f3a attempt=1 item=E-14 outcome=fresh:issued#1
+2026-12-08T00:13:13.133Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-7f3a attempt=2 item=E-14 outcome=key-reused-with-different-data
+2026-12-08T00:13:13.230Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-a attempt=1 item=E-14 outcome=fresh:issued#1
+2026-12-08T00:13:13.246Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-a attempt=2 item=E-14 outcome=replayed:issued#1
+2026-12-08T00:13:13.259Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-a attempt=3 item=E-14 outcome=key-reused-with-different-data
+2026-12-08T00:13:13.274Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-b attempt=1 item=E-14 outcome=fresh:refused:ALREADY_ISSUED
+2026-12-08T00:13:13.365Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-7f3a attempt=1 item=E-14 outcome=fresh:issued#1
+2026-12-08T00:13:13.397Z  INFO 20336 --- [lending-e14] [           main] l.issues.application.IdempotentIssue     : issue operation=intent-7f3a attempt=2 item=E-14 outcome=replayed:issued#1
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.564 s -- in lending.issues.infra.LostResponseRetryTest
+[INFO] Running lending.architecture.ModuleBoundaryTest
+2026-12-08T00:13:13.427Z  INFO 20336 --- [lending-e14] [           main] com.tngtech.archunit.core.PluginLoader   : Detected Java version 21.0.13.1
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.798 s -- in lending.architecture.ModuleBoundaryTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.837 s
+[INFO] Finished at: 2026-12-08T00:13:14Z
+[INFO] ------------------------------------------------------------------------

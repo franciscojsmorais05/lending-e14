@@ -1,0 +1,112 @@
+MUTATION in src\main\java\lending\issues\application\IssueItemUseCase.java: 'issueRepository.lockIssuesOfStudent(issueCommand.studentId());' -> '// mutant: student lock removed'
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< lending:lending-e14 >-------------------------
+[INFO] Building Lending System - E-14 vertical slice 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ lending-e14 ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 33 source files with javac [debug parameters release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ lending-e14 ---
+[INFO] skip non existing resourceDirectory %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ lending-e14 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ lending-e14 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running lending.issues.infra.ActiveIssueLimitTest
+00:14:45.355 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+00:14:45.355 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+00:14:45.386 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.3
+00:14:45.526 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+00:14:45.691 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+00:14:45.691 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+00:14:45.716 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.6.2
+  API Version: 1.55
+  Operating System: Docker Desktop
+  Total Memory: 6778 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+00:14:45.789 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Creating container for image: testcontainers/ryuk:0.9.0
+00:14:45.863 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.9.0, configFile: %USERPROFILE%\.docker\config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Unrecognized token 'credentials': was expecting ('true', 'false' or 'null')
+ at [Source: credentials not found in native keychain; line: 1, column: 12]
+00:14:45.957 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 is starting: d6f2e1ac66ba826adc8f7b2af34b548f7550d47f9684f6d986048a44c87f80ca
+00:14:46.179 [main] INFO tc.testcontainers/ryuk:0.9.0 -- Container testcontainers/ryuk:0.9.0 started in PT0.3894476S
+00:14:46.183 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+00:14:46.183 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+00:14:46.184 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+00:14:46.185 [main] INFO tc.postgres:16-alpine -- Creating container for image: postgres:16-alpine
+00:14:46.235 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine is starting: c13fbe02941beb38037302fbf2dc1d61a5cf24bdfadee2dd57316a66368e5e11
+00:14:47.174 [main] INFO tc.postgres:16-alpine -- Container postgres:16-alpine started in PT0.9899526S
+00:14:47.175 [main] INFO tc.postgres:16-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:64690/test?loggerLevel=OFF)
+[1 active] answer=Issued[issueId=2, itemCode=E-14], stored active issues of student-101=2
+mvn.cmd : dez. 08, 2026 12:14:47 DA MANH├ lending.issues.application.IdempotentIssue issue
+At %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\scripts\run-red-green-evidence.ps1:136 
+char:9
++         & $mavenCmd -B "-Dtest=$($evidenceRun.Test)" test 2>&1 | Out- ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (dez. 08, 2026 1...tentIssue issue:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO: issue operation=intent-e14-101 attempt=1 item=E-14 outcome=fresh:issued#2
+dez. 08, 2026 12:14:47 DA MANH├ lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-e14-101 attempt=2 item=E-14 outcome=replayed:issued#2
+[retry same key] answer=Replayed[result=Issued[issueId=2, itemCode=E-14]], stored active issues of student-101=2
+[2 active] answer=Refused[reason=ACTIVE_ISSUE_LIMIT_REACHED], stored active issues of student-101=2
+[0 active] answer=Issued[issueId=1, itemCode=E-14], stored active issues of student-101=1
+dez. 08, 2026 12:14:48 DA MANH├ lending.issues.application.IdempotentIssue issue
+INFO: issue operation=intent-new-key attempt=1 item=E-15 outcome=fresh:refused:ACTIVE_ISSUE_LIMIT_REACHED
+[new key at limit] answer=Fresh[result=Refused[reason=ACTIVE_ISSUE_LIMIT_REACHED]], stored active issues of student-101=2
+[2 concurrent from 1] answer=[Issued[issueId=2, itemCode=E-14], Issued[issueId=3, itemCode=E-15]], stored active issues of student-101=3
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.033 s <<< FAILURE! -- in lending.issues.infra.ActiveIssueLimitTest
+[ERROR] lending.issues.infra.ActiveIssueLimitTest.fromOneActiveIssueTwoConcurrentAttemptsCreateAtMostOneNewIssue -- Time elapsed: 0.150 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: exactly one new issue, got [Issued[issueId=2, itemCode=E-14], Issued[issueId=3, itemCode=E-15]] ==> expected: <1> but was: <2>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at lending.issues.infra.ActiveIssueLimitTest.fromOneActiveIssueTwoConcurrentAttemptsCreateAtMostOneNewIssue(ActiveIssueLimitTest.java:120)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ActiveIssueLimitTest.fromOneActiveIssueTwoConcurrentAttemptsCreateAtMostOneNewIssue:120 exactly one new issue, got [Issued[issueId=2, itemCode=E-14], Issued[issueId=3, itemCode=E-15]] ==> expected: <1> but was: <2>
+[INFO] 
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.883 s
+[INFO] Finished at: 2026-12-08T00:14:48Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lending-e14: There are test failures.
+[ERROR] 
+[ERROR] Please refer to %USERPROFILE%\Desktop\lending-e14-submission\lending-e14-submission\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
