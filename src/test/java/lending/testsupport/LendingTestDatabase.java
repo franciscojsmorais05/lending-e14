@@ -7,16 +7,31 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import javax.sql.DataSource;
 
 import org.postgresql.ds.PGSimpleDataSource;
 import org.testcontainers.containers.PostgreSQLContainer;
+
+import lending.catalog.internal.JdbcCatalogQueries;
+import lending.issues.application.BeforeWriteHook;
+import lending.issues.application.IssueItemUseCase;
+import lending.issues.infra.JdbcIssueRepository;
+import lending.issues.infra.JdbcStaffApprovalRepository;
+import lending.shared.jdbc.JdbcTransactions;
 
 /**
  * A real PostgreSQL started once per test run with Testcontainers (Docker must be running).
  * Used by the tests that do not start Spring.
  */
 public final class LendingTestDatabase {
+
+    /** Every test runs at the same moment, so due dates and approval expiry are predictable. */
+    public static final Instant DESK_TIME = Instant.parse("2026-12-10T10:00:00Z");
+    public static final Clock DESK_CLOCK = Clock.fixed(DESK_TIME, ZoneOffset.UTC);
 
     private static final PostgreSQLContainer<?> POSTGRES_16 = new PostgreSQLContainer<>("postgres:16-alpine");
 
@@ -33,11 +48,46 @@ public final class LendingTestDatabase {
         testDataSource.setUrl(POSTGRES_16.getJdbcUrl());
         testDataSource.setUser(POSTGRES_16.getUsername());
         testDataSource.setPassword(POSTGRES_16.getPassword());
-        execute(testDataSource, "drop table if exists idempotency_record, issue, item cascade");
+        execute(testDataSource, "drop schema public cascade");
+        execute(testDataSource, "create schema public");
         for (String sqlStatement : schemaStatements()) {
             execute(testDataSource, sqlStatement);
         }
         return testDataSource;
+    }
+
+    /** The issue use case wired to the real adapters, at DESK_TIME. */
+    public static IssueItemUseCase issueItemUseCase(DataSource testDataSource, BeforeWriteHook beforeWriteHook) {
+        JdbcTransactions jdbcTransactions = new JdbcTransactions(testDataSource);
+        return new IssueItemUseCase(new JdbcCatalogQueries(jdbcTransactions), new JdbcIssueRepository(jdbcTransactions),
+                new JdbcStaffApprovalRepository(jdbcTransactions), jdbcTransactions, DESK_CLOCK, beforeWriteHook);
+    }
+
+    public static void addItem(DataSource testDataSource, String itemCode) {
+        execute(testDataSource, "insert into item (code, model, needs_inspection) values (?, 'Laptop', false)", itemCode);
+    }
+
+    /** An issue that already exists: dueAt before DESK_TIME makes it overdue; returnedAt null keeps it active. */
+    public static long addIssue(DataSource testDataSource, String itemCode, String studentId,
+                                Instant dueAt, Instant returnedAt) {
+        return count(testDataSource, """
+                insert into issue (item_code, staff_id, student_id, issued_at, due_at, returned_at)
+                values (?, 'staff-9', ?, ?, ?, ?) returning id""",
+                itemCode, studentId, at(dueAt.minusSeconds(14 * 24 * 3600)), at(dueAt),
+                returnedAt == null ? null : at(returnedAt));
+    }
+
+    public static long addApproval(DataSource testDataSource, String studentId, String itemCode,
+                                   Instant expiresAt, Instant revokedAt) {
+        return count(testDataSource, """
+                insert into staff_approval (student_id, item_code, approved_by, approved_at, expires_at, revoked_at)
+                values (?, ?, 'staff-9', ?, ?, ?) returning id""",
+                studentId, itemCode, at(DESK_TIME.minusSeconds(3600)), at(expiresAt),
+                revokedAt == null ? null : at(revokedAt));
+    }
+
+    private static OffsetDateTime at(Instant instant) {
+        return OffsetDateTime.ofInstant(instant, ZoneOffset.UTC);
     }
 
     public static void execute(DataSource testDataSource, String sql, Object... params) {
@@ -74,7 +124,11 @@ public final class LendingTestDatabase {
 
     private static void bind(PreparedStatement sqlStatement, Object... params) throws SQLException {
         for (int paramIndex = 0; paramIndex < params.length; paramIndex++) {
-            sqlStatement.setObject(paramIndex + 1, params[paramIndex]);
+            if (params[paramIndex] == null) {
+                sqlStatement.setNull(paramIndex + 1, java.sql.Types.TIMESTAMP_WITH_TIMEZONE);
+            } else {
+                sqlStatement.setObject(paramIndex + 1, params[paramIndex]);
+            }
         }
     }
 

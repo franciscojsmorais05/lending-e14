@@ -2,10 +2,14 @@ package lending.issues.infra;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Types;
+import java.time.Instant;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 import java.util.Optional;
 
 import lending.issues.application.IssueRepository;
-import lending.issues.domain.IssueCommand;
+import lending.issues.domain.NewIssue;
 import lending.shared.jdbc.JdbcTransactions;
 
 /** JDBC adapter of the issues persistence port (PostgreSQL). */
@@ -13,6 +17,10 @@ public final class JdbcIssueRepository implements IssueRepository {
 
     private static final String HAS_ACTIVE_ISSUE =
             "select exists (select 1 from issue where item_code = ? and returned_at is null)";
+
+    private static final String STUDENT_HAS_OVERDUE_ISSUE = """
+            select exists (select 1 from issue
+                           where student_id = ? and returned_at is null and due_at < ?)""";
 
     /*
      * INVARIANT PROTECTION. The partial unique index one_active_issue_per_item (db/lending-schema.sql)
@@ -23,7 +31,8 @@ public final class JdbcIssueRepository implements IssueRepository {
      * and its transaction is left clean: no partly recorded issue.
      */
     private static final String INSERT_ISSUE = """
-            insert into issue (item_code, staff_id) values (?, ?)
+            insert into issue (item_code, staff_id, student_id, issued_at, due_at, approval_id)
+            values (?, ?, ?, ?, ?, ?)
             on conflict (item_code) where returned_at is null do nothing
             returning id""";
 
@@ -47,15 +56,41 @@ public final class JdbcIssueRepository implements IssueRepository {
     }
 
     @Override
-    public Optional<Long> insertIfNoActiveIssue(IssueCommand issueCommand) {
+    public boolean studentHasOverdueIssue(String studentId, Instant decidedAt) {
+        return jdbcTransactions.withConnection(dbConnection -> {
+            try (PreparedStatement overdueStatement = dbConnection.prepareStatement(STUDENT_HAS_OVERDUE_ISSUE)) {
+                overdueStatement.setString(1, studentId);
+                overdueStatement.setObject(2, asTimestamp(decidedAt));
+                try (ResultSet overdueRow = overdueStatement.executeQuery()) {
+                    overdueRow.next();
+                    return overdueRow.getBoolean(1);
+                }
+            }
+        });
+    }
+
+    @Override
+    public Optional<Long> insertIfNoActiveIssue(NewIssue newIssue) {
         return jdbcTransactions.withConnection(dbConnection -> {
             try (PreparedStatement issueStatement = dbConnection.prepareStatement(INSERT_ISSUE)) {
-                issueStatement.setString(1, issueCommand.itemCode());
-                issueStatement.setString(2, issueCommand.staffId());
+                issueStatement.setString(1, newIssue.itemCode());
+                issueStatement.setString(2, newIssue.staffId());
+                issueStatement.setString(3, newIssue.studentId());
+                issueStatement.setObject(4, asTimestamp(newIssue.issuedAt()));
+                issueStatement.setObject(5, asTimestamp(newIssue.dueAt()));
+                if (newIssue.approvalId().isPresent()) {
+                    issueStatement.setLong(6, newIssue.approvalId().get());
+                } else {
+                    issueStatement.setNull(6, Types.BIGINT);
+                }
                 try (ResultSet issueRows = issueStatement.executeQuery()) {
                     return issueRows.next() ? Optional.of(issueRows.getLong(1)) : Optional.<Long>empty();
                 }
             }
         });
+    }
+
+    private static OffsetDateTime asTimestamp(Instant instant) {
+        return OffsetDateTime.ofInstant(instant, ZoneOffset.UTC);
     }
 }

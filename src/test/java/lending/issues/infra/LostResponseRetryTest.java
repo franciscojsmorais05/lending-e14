@@ -37,7 +37,7 @@ import lending.testsupport.LendingTestDatabase;
  */
 class LostResponseRetryTest {
 
-    private static final IssueCommand E14_BY_STAFF_1 = new IssueCommand("E-14", "staff-1");
+    private static final IssueCommand E14_BY_STAFF_1 = new IssueCommand("E-14", "staff-1", "student-101");
 
     private DataSource e14Database;
     private IdempotentIssue lendingServer;
@@ -48,8 +48,11 @@ class LostResponseRetryTest {
         LendingTestDatabase.execute(e14Database,
                 "insert into item (code, model, needs_inspection) values ('E-14', 'Laptop', false)");
         JdbcTransactions jdbcTransactions = new JdbcTransactions(e14Database);
+        // The idempotency store and the use case must share ONE JdbcTransactions: same connection, same transaction.
         IssueItemUseCase issueE14UseCase = new IssueItemUseCase(
-                new JdbcCatalogQueries(jdbcTransactions), new JdbcIssueRepository(jdbcTransactions), jdbcTransactions, BeforeWriteHook.NONE);
+                new JdbcCatalogQueries(jdbcTransactions), new JdbcIssueRepository(jdbcTransactions),
+                new JdbcStaffApprovalRepository(jdbcTransactions), jdbcTransactions,
+                LendingTestDatabase.DESK_CLOCK, BeforeWriteHook.NONE);
         lendingServer = new IdempotentIssue(issueE14UseCase, new JdbcIdempotencyStore(jdbcTransactions), jdbcTransactions);
     }
 
@@ -84,7 +87,7 @@ class LostResponseRetryTest {
         IdempotencyKey intentKey = new IdempotencyKey("intent-7f3a");
         lendingServer.issue(intentKey, 1, E14_BY_STAFF_1);
 
-        IdempotentOutcome idempotentOutcome = lendingServer.issue(intentKey, 2, new IssueCommand("E-14", "staff-2"));
+        IdempotentOutcome idempotentOutcome = lendingServer.issue(intentKey, 2, new IssueCommand("E-14", "staff-2", "student-101"));
 
         assertInstanceOf(IdempotentOutcome.KeyReusedWithDifferentData.class, idempotentOutcome);
         assertEquals(1, LendingTestDatabase.allIssueRows(e14Database));
@@ -130,11 +133,11 @@ class LostResponseRetryTest {
     @Test
     void httpAnswersForTheFourCases() {
         IssueController issuesEndpoint = new IssueController(lendingServer);
-        IssueController.IssueRequest e14Request = new IssueController.IssueRequest("E-14", "staff-1");
+        IssueController.IssueRequest e14Request = new IssueController.IssueRequest("E-14", "staff-1", "student-101");
 
         ResponseEntity<?> firstPost = issuesEndpoint.issue("intent-a", 1, e14Request);
         ResponseEntity<?> retryAnswer = issuesEndpoint.issue("intent-a", 2, e14Request);
-        ResponseEntity<?> changedDataPost = issuesEndpoint.issue("intent-a", 3, new IssueController.IssueRequest("E-14", "staff-2"));
+        ResponseEntity<?> changedDataPost = issuesEndpoint.issue("intent-a", 3, new IssueController.IssueRequest("E-14", "staff-2", "student-101"));
         ResponseEntity<?> newKeyPost = issuesEndpoint.issue("intent-b", 1, e14Request);
 
         assertEquals(HttpStatus.CREATED, firstPost.getStatusCode());

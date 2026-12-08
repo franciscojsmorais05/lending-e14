@@ -3,8 +3,12 @@ package lending.issues.application;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -15,8 +19,10 @@ import org.junit.jupiter.api.Test;
 import lending.catalog.CatalogQueries;
 import lending.catalog.ItemView;
 import lending.issues.domain.IssueCommand;
+import lending.issues.domain.NewIssue;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.RefusalReason;
+import lending.issues.domain.StaffApproval;
 import lending.shared.Transactions;
 
 /**
@@ -33,13 +39,16 @@ class IssueItemUseCaseTest {
             return transactionWork.get();
         }
     };
-    private final IssueItemUseCase issueUseCase = new IssueItemUseCase(fakeCatalog, fakeIssues, noDatabaseTransactions, BeforeWriteHook.NONE);
+    private final StaffApprovalRepository noApprovals = studentId -> List.<StaffApproval>of();
+    private final Clock deskClock = Clock.fixed(Instant.parse("2026-12-10T10:00:00Z"), ZoneOffset.UTC);
+    private final IssueItemUseCase issueUseCase = new IssueItemUseCase(fakeCatalog, fakeIssues, noApprovals,
+            noDatabaseTransactions, deskClock, BeforeWriteHook.NONE);
 
     @Test
     void issuesAnAvailableItem() {
         fakeCatalog.add(new ItemView("E-14", "Laptop", false));
 
-        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-1"));
+        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-1", "student-101"));
 
         assertInstanceOf(IssueResult.Issued.class, issueResult);
         assertEquals(Set.of("E-14"), fakeIssues.activeItemCodes);
@@ -48,9 +57,9 @@ class IssueItemUseCaseTest {
     @Test
     void secondIssueOfTheSameItemIsRefused() {
         fakeCatalog.add(new ItemView("E-14", "Laptop", false));
-        issueUseCase.issue(new IssueCommand("E-14", "staff-1"));
+        issueUseCase.issue(new IssueCommand("E-14", "staff-1", "student-101"));
 
-        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-2"));
+        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-2", "student-101"));
 
         assertEquals(new IssueResult.Refused(RefusalReason.ALREADY_ISSUED), issueResult);
     }
@@ -60,7 +69,7 @@ class IssueItemUseCaseTest {
         fakeCatalog.add(new ItemView("E-14", "Laptop", false));
         fakeIssues.loseNextRace = true; // read said "available", the write finds another active issue
 
-        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-1"));
+        IssueResult issueResult = issueUseCase.issue(new IssueCommand("E-14", "staff-1", "student-101"));
 
         assertEquals(new IssueResult.Refused(RefusalReason.ALREADY_ISSUED), issueResult);
     }
@@ -89,8 +98,13 @@ class IssueItemUseCaseTest {
         }
 
         @Override
-        public Optional<Long> insertIfNoActiveIssue(IssueCommand issueCommand) {
-            if (loseNextRace || !activeItemCodes.add(issueCommand.itemCode())) {
+        public boolean studentHasOverdueIssue(String studentId, Instant decidedAt) {
+            return false;
+        }
+
+        @Override
+        public Optional<Long> insertIfNoActiveIssue(NewIssue newIssue) {
+            if (loseNextRace || !activeItemCodes.add(newIssue.itemCode())) {
                 loseNextRace = false;
                 return Optional.empty();
             }

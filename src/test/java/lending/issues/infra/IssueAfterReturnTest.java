@@ -8,13 +8,11 @@ import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import lending.catalog.internal.JdbcCatalogQueries;
 import lending.issues.application.BeforeWriteHook;
 import lending.issues.application.IssueItemUseCase;
 import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.RefusalReason;
-import lending.shared.jdbc.JdbcTransactions;
 import lending.testsupport.LendingTestDatabase;
 
 /**
@@ -34,17 +32,15 @@ class IssueAfterReturnTest {
         e14Database = LendingTestDatabase.freshDatabase();
         LendingTestDatabase.execute(e14Database,
                 "insert into item (code, model, needs_inspection) values ('E-14', 'Laptop', false)");
-        JdbcTransactions jdbcTransactions = new JdbcTransactions(e14Database);
-        issueE14UseCase = new IssueItemUseCase(
-                new JdbcCatalogQueries(jdbcTransactions), new JdbcIssueRepository(jdbcTransactions), jdbcTransactions, BeforeWriteHook.NONE);
+        issueE14UseCase = LendingTestDatabase.issueItemUseCase(e14Database, BeforeWriteHook.NONE);
     }
 
     @Test
     void e14CanBeIssuedAgainAfterItWasReturned() {
-        LendingTestDatabase.execute(e14Database,
-                "insert into issue (item_code, staff_id, returned_at) values ('E-14', 'staff-1', now())");
+        LendingTestDatabase.addIssue(e14Database, "E-14", "student-202",
+                LendingTestDatabase.DESK_TIME.plusSeconds(3600), LendingTestDatabase.DESK_TIME.minusSeconds(3600));
 
-        IssueResult issueResult = issueE14UseCase.issue(new IssueCommand("E-14", "staff-2"));
+        IssueResult issueResult = issueE14UseCase.issue(new IssueCommand("E-14", "staff-2", "student-101"));
 
         assertInstanceOf(IssueResult.Issued.class, issueResult);
         assertEquals(1, LendingTestDatabase.activeIssues(e14Database, "E-14"));
@@ -55,7 +51,7 @@ class IssueAfterReturnTest {
     void refusalBecauseOfInspectionWritesNothing() {
         LendingTestDatabase.execute(e14Database, "update item set needs_inspection = true where code = 'E-14'");
 
-        IssueResult issueResult = issueE14UseCase.issue(new IssueCommand("E-14", "staff-1"));
+        IssueResult issueResult = issueE14UseCase.issue(new IssueCommand("E-14", "staff-1", "student-101"));
 
         assertEquals(new IssueResult.Refused(RefusalReason.NEEDS_INSPECTION), issueResult);
         assertEquals(0, LendingTestDatabase.allIssueRows(e14Database));

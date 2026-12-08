@@ -1,5 +1,6 @@
 package lending.issues.domain;
 
+import java.time.Duration;
 import java.util.Optional;
 
 /**
@@ -8,6 +9,9 @@ import java.util.Optional;
  * may change after it was read; the database index closes that gap (see JdbcIssueRepository).
  */
 public final class IssueRule {
+
+    /** H3: standard loan period, used to compute the due date. To confirm with the Lending Service. */
+    public static final Duration STANDARD_LOAN_PERIOD = Duration.ofDays(14);
 
     private IssueRule() {
     }
@@ -21,6 +25,9 @@ public final class IssueRule {
         }
         if (lendingSituation.itemAlreadyOut()) {
             return Optional.of(RefusalReason.ALREADY_ISSUED);
+        }
+        if (lendingSituation.studentHasOverdueItem()) {
+            return Optional.of(RefusalReason.STUDENT_HAS_OVERDUE_ITEM);
         }
         return Optional.empty();
     }

@@ -34,7 +34,7 @@ public class IssueController {
         this.idempotentIssue = idempotentIssue;
     }
 
-    public record IssueRequest(String itemCode, String staffId) {
+    public record IssueRequest(String itemCode, String staffId, String studentId) {
     }
 
     public record IssueResponse(long issueId, String itemCode) {
@@ -48,7 +48,7 @@ public class IssueController {
         IssueCommand issueCommand;
         try {
             idempotencyKey = new IdempotencyKey(idempotencyKeyHeader);
-            issueCommand = new IssueCommand(issueRequest.itemCode(), issueRequest.staffId());
+            issueCommand = new IssueCommand(issueRequest.itemCode(), issueRequest.staffId(), issueRequest.studentId());
         } catch (IllegalArgumentException failure) {
             return problemResponse(HttpStatus.BAD_REQUEST, "Invalid request", failure.getMessage(), null);
         }
@@ -88,6 +88,7 @@ public class IssueController {
             case ALREADY_ISSUED -> "The item already has an active issue.";
             case NEEDS_INSPECTION -> "The item needs inspection before it can be issued.";
             case UNKNOWN_ITEM -> "No item with this code.";
+            case STUDENT_HAS_OVERDUE_ITEM -> "The student has an overdue item and no valid staff approval for this item.";
         });
         problemResponse.setTitle("Issue refused");
         problemResponse.setProperty("reason", refusalReason.name());

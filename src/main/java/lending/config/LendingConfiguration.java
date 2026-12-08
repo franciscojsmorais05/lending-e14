@@ -1,5 +1,6 @@
 package lending.config;
 
+import java.time.Clock;
 import javax.sql.DataSource;
 
 import org.springframework.context.annotation.Bean;
@@ -12,8 +13,10 @@ import lending.issues.application.IdempotencyStore;
 import lending.issues.application.IdempotentIssue;
 import lending.issues.application.IssueItemUseCase;
 import lending.issues.application.IssueRepository;
+import lending.issues.application.StaffApprovalRepository;
 import lending.issues.infra.JdbcIdempotencyStore;
 import lending.issues.infra.JdbcIssueRepository;
+import lending.issues.infra.JdbcStaffApprovalRepository;
 import lending.shared.Transactions;
 import lending.shared.jdbc.JdbcTransactions;
 
@@ -41,9 +44,21 @@ public class LendingConfiguration {
     }
 
     @Bean
+    public StaffApprovalRepository staffApprovalRepository(JdbcTransactions jdbcTransactions) {
+        return new JdbcStaffApprovalRepository(jdbcTransactions);
+    }
+
+    @Bean
+    public Clock lendingClock() {
+        return Clock.systemUTC();
+    }
+
+    @Bean
     public IssueItemUseCase issueItemUseCase(CatalogQueries catalogQueries, IssueRepository issueRepository,
-                                             Transactions transactions) {
-        return new IssueItemUseCase(catalogQueries, issueRepository, transactions, BeforeWriteHook.NONE);
+                                             StaffApprovalRepository staffApprovalRepository,
+                                             Transactions transactions, Clock lendingClock) {
+        return new IssueItemUseCase(catalogQueries, issueRepository, staffApprovalRepository, transactions,
+                lendingClock, BeforeWriteHook.NONE);
     }
 
     @Bean

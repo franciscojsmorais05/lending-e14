@@ -16,13 +16,11 @@ import javax.sql.DataSource;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.RepeatedTest;
 
-import lending.catalog.internal.JdbcCatalogQueries;
 import lending.issues.application.BeforeWriteHook;
 import lending.issues.application.IssueItemUseCase;
 import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.RefusalReason;
-import lending.shared.jdbc.JdbcTransactions;
 import lending.testsupport.LendingTestDatabase;
 
 /**
@@ -54,14 +52,12 @@ class IssueE14RaceTest {
             }
         };
 
-        JdbcTransactions jdbcTransactions = new JdbcTransactions(e14Database);
-        IssueItemUseCase issueE14UseCase = new IssueItemUseCase(
-                new JdbcCatalogQueries(jdbcTransactions), new JdbcIssueRepository(jdbcTransactions), jdbcTransactions, forceOverlap);
+        IssueItemUseCase issueE14UseCase = LendingTestDatabase.issueItemUseCase(e14Database, forceOverlap);
 
         ExecutorService staffDesks = Executors.newFixedThreadPool(2);
         try {
-            Future<IssueResult> staffOneAttempt = staffDesks.submit(() -> issueE14UseCase.issue(new IssueCommand("E-14", "staff-1")));
-            Future<IssueResult> staffTwoAttempt = staffDesks.submit(() -> issueE14UseCase.issue(new IssueCommand("E-14", "staff-2")));
+            Future<IssueResult> staffOneAttempt = staffDesks.submit(() -> issueE14UseCase.issue(new IssueCommand("E-14", "staff-1", "student-101")));
+            Future<IssueResult> staffTwoAttempt = staffDesks.submit(() -> issueE14UseCase.issue(new IssueCommand("E-14", "staff-2", "student-202")));
             List<IssueResult> bothResults = new ArrayList<>(List.of(
                     staffOneAttempt.get(20, TimeUnit.SECONDS), staffTwoAttempt.get(20, TimeUnit.SECONDS)));
 

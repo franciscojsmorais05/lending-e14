@@ -59,7 +59,7 @@ class WiringTest {
 
     @Test
     void wiredUseCaseWritesToTheDatabase() {
-        IssueResult issueResult = issueItemUseCase.issue(new IssueCommand("E-14", "staff-1"));
+        IssueResult issueResult = issueItemUseCase.issue(new IssueCommand("E-14", "staff-1", "student-101"));
 
         assertInstanceOf(IssueResult.Issued.class, issueResult);
         assertEquals(1, jdbcTemplate.queryForObject(

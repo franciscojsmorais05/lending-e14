@@ -1,5 +1,8 @@
 package lending.issues.application;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 
 import lending.catalog.CatalogQueries;
@@ -8,32 +11,45 @@ import lending.issues.domain.IssueCommand;
 import lending.issues.domain.IssueResult;
 import lending.issues.domain.IssueRule;
 import lending.issues.domain.LendingSituation;
+import lending.issues.domain.NewIssue;
 import lending.issues.domain.RefusalReason;
+import lending.issues.domain.StaffApproval;
 import lending.shared.Transactions;
 
-/** Use case: issue one physical item (E-14) to a borrower at the desk. */
+/** Use case: issue one physical item (E-14) to a student at the desk. */
 public final class IssueItemUseCase {
 
     private final CatalogQueries catalogQueries;
     private final IssueRepository issueRepository;
+    private final StaffApprovalRepository staffApprovalRepository;
     private final Transactions transactions;
+    private final Clock lendingClock;
     private final BeforeWriteHook beforeWriteHook;
 
     public IssueItemUseCase(CatalogQueries catalogQueries, IssueRepository issueRepository,
-                            Transactions transactions, BeforeWriteHook beforeWriteHook) {
+                            StaffApprovalRepository staffApprovalRepository, Transactions transactions,
+                            Clock lendingClock, BeforeWriteHook beforeWriteHook) {
         this.catalogQueries = catalogQueries;
         this.issueRepository = issueRepository;
+        this.staffApprovalRepository = staffApprovalRepository;
         this.transactions = transactions;
+        this.lendingClock = lendingClock;
         this.beforeWriteHook = beforeWriteHook;
     }
 
     public IssueResult issue(IssueCommand issueCommand) {
         return transactions.inTransaction(() -> {
+            Instant decidedAt = lendingClock.instant();
             Optional<ItemView> requestedItem = catalogQueries.findItem(issueCommand.itemCode());
             boolean itemAlreadyOut = requestedItem.isPresent() && issueRepository.hasActiveIssue(issueCommand.itemCode());
+            boolean studentHasOverdueItem = issueRepository.studentHasOverdueIssue(issueCommand.studentId(), decidedAt);
+            List<StaffApproval> studentApprovals = studentHasOverdueItem
+                    ? staffApprovalRepository.lockApprovalsOfStudent(issueCommand.studentId())
+                    : List.of();
 
-            Optional<RefusalReason> refusalReason = IssueRule.whyItCannotBeLent(
-                    new LendingSituation(requestedItem, itemAlreadyOut));
+            LendingSituation lendingSituation = new LendingSituation(issueCommand.studentId(), issueCommand.itemCode(),
+                    requestedItem, itemAlreadyOut, studentHasOverdueItem, studentApprovals, decidedAt);
+            Optional<RefusalReason> refusalReason = IssueRule.whyItCannotBeLent(lendingSituation);
             if (refusalReason.isPresent()) {
                 return new IssueResult.Refused(refusalReason.get());
             }
@@ -41,7 +57,10 @@ public final class IssueItemUseCase {
             // Reading "available" above does not reserve the item.
             beforeWriteHook.beforeWrite();
 
-            return issueRepository.insertIfNoActiveIssue(issueCommand)
+            Optional<Long> usedApprovalId = Optional.empty();
+            NewIssue newIssue = new NewIssue(issueCommand.itemCode(), issueCommand.staffId(), issueCommand.studentId(),
+                    decidedAt, decidedAt.plus(IssueRule.STANDARD_LOAN_PERIOD), usedApprovalId);
+            return issueRepository.insertIfNoActiveIssue(newIssue)
                     .<IssueResult>map(newIssueId -> new IssueResult.Issued(newIssueId, issueCommand.itemCode()))
                     .orElseGet(() -> new IssueResult.Refused(RefusalReason.ALREADY_ISSUED));
         });

@@ -4,5 +4,6 @@ package lending.issues.domain;
 public enum RefusalReason {
     UNKNOWN_ITEM,
     NEEDS_INSPECTION,
-    ALREADY_ISSUED
+    ALREADY_ISSUED,
+    STUDENT_HAS_OVERDUE_ITEM
 }
